@@ -34,25 +34,27 @@ def home():
     result = None
 
     if request.method == "POST":
-        board = float(request.form.get("board", 0))
-        kcet = float(request.form.get("kcet", 0))
+        try:
+            board = float(request.form.get("board", 0))
+            kcet = float(request.form.get("kcet", 0))
+    
+            #  Validation
+            if board < 0 or board > 300 or kcet < 0 or kcet > 180:
+                result = "Invalid input! Enter marks in valid range."
+    
+            else:
+                #  Normalize
+                board_norm = (board / 300) * 100
+                kcet_norm = (kcet / 180) * 100
+    
+                final_score = (board_norm * 0.5) + (kcet_norm * 0.5)
+    
+                #  Predict rank
+                result = int(round(linear_interpolation(scores, ranks, final_score)))
 
-        #  Validation
-        if board < 0 or board > 300 or kcet < 0 or kcet > 180:
-            result = "Invalid input! Enter marks in valid range."
-
-        else:
-            #  Normalize
-            board_norm = (board / 300) * 100
-            kcet_norm = (kcet / 180) * 100
-
-            final_score = (board_norm * 0.5) + (kcet_norm * 0.5)
-
-            #  Predict rank
-            result = linear_interpolation(scores, ranks, final_score)
-
-            if isinstance(result, (int, float)):
-                result = int(round(result))
+        except:
+            result="Error in input!"
+                
 
     return render_template("index.html", result=result)
 
