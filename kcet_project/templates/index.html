@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kcet Rank Predictor</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+</head>
+<body>
+    
+    <div class="container">
+        <h1>KCET Rank Predictor</h1>
+        <p>Based on previous year trends</p>
+        <form method="POST" action="">
+            <input type="number" name="board" placeholder="Boards Marks (Out of 300)" min="0" max="300" required>
+            <input type="number" name="kcet" placeholder="KCET Marks (Out of 180)" min="0" max="180" required>
+            <button type="submit">Predict Rank</button>
+        </form>
+        {% if result is not none %}
+        <div class="result">
+            <h2>Predicted Rank: {{result}}</h2>
+        </div>
+        <p class="note">
+            Note: The rank is calculated based on 2025 data
+        </p>
+        {% endif %}
+    </div>
+    
+    
+</body>
+</html>
